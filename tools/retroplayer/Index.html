@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retro Car Stereo Music Simulator</title>
+
+<style>
+:root{
+    --lcd-bg:#a2bf88;
+    --lcd-text:#1c2a00;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle at center,#2d2d2d,#111);
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+.stereo{
+    width:850px;
+    max-width:95vw;
+    background:linear-gradient(#4a4a4a,#242424);
+    border:4px solid #6b6b6b;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:
+        inset 0 0 30px rgba(0,0,0,.8),
+        0 15px 35px rgba(0,0,0,.7);
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:#ddd;
+    margin-bottom:15px;
+    font-size:14px;
+    letter-spacing:3px;
+}
+
+.brand{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.lcd{
+    position:relative;
+    background:var(--lcd-bg);
+    height:130px;
+    border:6px inset #cfe2c2;
+    overflow:hidden;
+    box-shadow:inset 0 0 20px rgba(0,0,0,.35);
+}
+
+.lcd::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        repeating-linear-gradient(
+            transparent,
+            transparent 2px,
+            rgba(0,0,0,.05) 3px,
+            rgba(0,0,0,.05) 4px
+        );
+    pointer-events:none;
+}
+
+.spectrum{
+    position:absolute;
+    top:8px;
+    left:10px;
+    right:10px;
+    height:40px;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:3px;
+}
+
+.bar{
+    width:8px;
+    height:6px;
+    background:linear-gradient(
+        to top,
+        #00aa00 0%,
+        #44cc00 60%,
+        #ffff00 85%,
+        #ff6600 100%
+    );
+    border-radius:1px;
+    transition:height .12s linear;
+}
+
+.track{
+    position:absolute;
+    top:52px;
+    left:10px;
+    right:10px;
+    overflow:hidden;
+    white-space:nowrap;
+}
+
+#scrollText{
+    display:inline-block;
+    font-family:"Courier New",monospace;
+    font-size:28px;
+    font-weight:bold;
+    color:var(--lcd-text);
+    letter-spacing:1px;
+    padding-left:100%;
+    animation:scrollSong 16s linear infinite;
+}
+
+@keyframes scrollSong{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-100%);
+    }
+}
+
+.status{
+    position:absolute;
+    bottom:8px;
+    left:10px;
+    right:10px;
+
+    display:flex;
+    justify-content:space-between;
+
+    font-family:"Courier New",monospace;
+    font-weight:bold;
+    color:var(--lcd-text);
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:20px;
+}
+
+button{
+    width:100px;
+    height:42px;
+    border:none;
+    border-radius:4px;
+    background:#666;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.2s;
+}
+
+button:hover{
+    background:#888;
+}
+
+.footer{
+    text-align:center;
+    color:#888;
+    margin-top:15px;
+    letter-spacing:3px;
+    font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<div class="stereo">
+
+    <div class="header">
+        <div class="brand">RETRO SOUND 1986</div>
+        <div>DIGITAL AUTO REVERSE</div>
+    </div>
+
+    <div class="lcd">
+
+        <div class="spectrum" id="spectrum"></div>
+
+        <div class="track">
+            <span id="scrollText"></span>
+        </div>
+
+        <div class="status">
+            <span id="trackNumber">TRACK 01</span>
+            <span>FM 101.7</span>
+            <span id="timer">00:00</span>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button onclick="prevTrack()">SEEK ◄</button>
+        <button onclick="nextTrack()">SEEK ►</button>
+    </div>
+
+    <div class="footer">
+        SEEK • SCAN • FM/AM • MEMORY • LOUDNESS
+    </div>
+
+</div>
+
+<script>
+
+const playlist = [
+    "A-HA - TAKE ON ME",
+    "DURAN DURAN - HUNGRY LIKE THE WOLF",
+    "THE HUMAN LEAGUE - DON'T YOU WANT ME",
+    "TEARS FOR FEARS - SHOUT",
+    "PET SHOP BOYS - WEST END GIRLS",
+    "DEPECHE MODE - ENJOY THE SILENCE",
+    "NEW ORDER - BLUE MONDAY",
+    "THE CURE - FRIDAY I'M IN LOVE",
+    "ERASURE - A LITTLE RESPECT",
+    "EURYTHMICS - SWEET DREAMS"
+];
+
+let currentTrack = 0;
+let elapsedSeconds = 0;
+
+function updateDisplay(){
+
+    document.getElementById("scrollText").textContent =
+        "NOW PLAYING : " +
+        playlist[currentTrack] +
+        "     ";
+
+    document.getElementById("trackNumber").textContent =
+        "TRACK " +
+        String(currentTrack + 1).padStart(2,"0");
+
+    const ticker =
+        document.getElementById("scrollText");
+
+    ticker.style.animation = "none";
+    void ticker.offsetWidth;
+    ticker.style.animation =
+        "scrollSong 16s linear infinite";
+
+    elapsedSeconds = 0;
+}
+
+function nextTrack(){
+
+    currentTrack++;
+
+    if(currentTrack >= playlist.length){
+        currentTrack = 0;
+    }
+
+    updateDisplay();
+}
+
+function prevTrack(){
+
+    currentTrack--;
+
+    if(currentTrack < 0){
+        currentTrack = playlist.length - 1;
+    }
+
+    updateDisplay();
+}
+
+/* Auto advance every 2 minutes */
+
+setInterval(() => {
+    nextTrack();
+}, 120000);
+
+/* Elapsed time */
+
+setInterval(() => {
+
+    elapsedSeconds++;
+
+    const mm =
+        String(Math.floor(elapsedSeconds / 60))
+        .padStart(2,"0");
+
+    const ss =
+        String(elapsedSeconds % 60)
+        .padStart(2,"0");
+
+    document.getElementById("timer").textContent =
+        mm + ":" + ss;
+
+},1000);
+
+/* Spectrum Analyzer */
+
+const spectrum =
+    document.getElementById("spectrum");
+
+for(let i = 0; i < 40; i++){
+
+    const bar =
+        document.createElement("div");
+
+    bar.className = "bar";
+
+    spectrum.appendChild(bar);
+}
+
+setInterval(() => {
+
+    const bars =
+        document.querySelectorAll(".bar");
+
+    bars.forEach(bar => {
+
+        const height =
+            Math.floor(Math.random() * 35) + 5;
+
+        bar.style.height =
+            height + "px";
+
+    });
+
+},120);
+
+updateDisplay();
+
+</script>
+
+</body>
+</html>
