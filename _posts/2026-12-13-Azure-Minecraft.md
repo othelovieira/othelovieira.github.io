@@ -1,6 +1,6 @@
 ## From Blocks to Cloud: Learning Azure Through Minecraft
 
-![Minecraft](assets/images/posts/Minecraft_Azure_2026_12_13.jpg)
+![Minecraft](/assets/images/posts/Minecraft_Azure_2026_12_13.jpg)
 
 There are some ideas that arrive unexpectedly, and others that quietly sit in the back of your mind for years waiting for the right moment.
 
