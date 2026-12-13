@@ -1,5 +1,7 @@
 ## Microsoft Copilot Studio Terms - Crash Course Edition
 
+![Studio_Terms](/assets/images/posts/Copilot_Studio_Terms_2026_11_19.jpg)
+
 Microsoft Copilot Studio uses a set of core terms to describe how AI agents are built, connected to data, and run.
 
 **Core** **Building** **Blocks**
