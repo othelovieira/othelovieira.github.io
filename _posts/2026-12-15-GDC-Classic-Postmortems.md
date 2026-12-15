@@ -66,8 +66,6 @@ They're not just presentations. They're pieces of gaming history.
 
 Whether you're a developer looking to learn from the past, a fan curious about how your favourite games were made, or someone interested in the history of the medium, I hope you'll find something valuable in these stories.
 
-> **49 Classic Game Postmortems spanning more than a decade of GDC history, covering arcade legends, adventure games, RPGs, strategy titles, shooters, MMOs, and genre-defining classics.**
-
 ## The Collection
 
 > **49 Classic Game Postmortems spanning more than a decade of GDC history, covering arcade legends, adventure games, RPGs, strategy titles, shooters, MMOs, and genre-defining classics.**
