@@ -2,7 +2,7 @@
 
 ![GDC_Postmortem](/assets/images/posts/gdc-classic-postmortems-hero.png)
 
-Recently, I watched the GDC talk *The Fight to Preserve Game History*. Like many discussions around game preservation, it focused on an important question: how do we ensure that future generations can experience and understand the games that shaped the video game industry?
+Recently, I watched the GDC talk [*The Fight to Preserve Game History*](https://youtu.be/NREc7dNlUs0?si=kC5ieZl6xBrthDcf). Like many discussions around game preservation, it focused on an important question: how do we ensure that future generations can experience and understand the games that shaped the video game industry?
 
 As I watched, I found myself thinking about a collection I've been building for years.
 
