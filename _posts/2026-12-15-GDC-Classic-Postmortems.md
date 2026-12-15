@@ -1,5 +1,7 @@
 # My Accidental Contribution to Game Preservation - GDC Edition
 
+![GDC_Postmortem](/assets/images/posts/gdc-classic-postmortems-hero.png)
+
 Recently, I watched the GDC talk *The Fight to Preserve Game History*. Like many discussions around game preservation, it focused on an important question: how do we ensure that future generations can experience and understand the games that shaped the video game industry?
 
 As I watched, I found myself thinking about a collection I've been building for years.
@@ -157,13 +159,15 @@ Whether you're a developer looking to learn from the past, a fan curious about h
 
 I started collecting these talks because I wanted to learn how great games were made.
 
-After watching *The Fight to Preserve Game History*, I've come to appreciate that these presentations are doing something far more important than teaching development techniques. They're preserving the stories behind the games.
+After watching [*The Fight to Preserve Game History*](https://youtu.be/NREc7dNlUs0?si=kC5ieZl6xBrthDcf), I've come to appreciate that these presentations are doing something far more important than teaching development techniques. They're preserving the stories behind the games.
 
 The games themselves deserve to be preserved.
 
 But so do the lessons, the failures, the innovations, and the people who created them.
 
 Because understanding how games were made is also part of preserving their history.
+
+<br>
 
 <div align="center">
   This post was written with ❤️ and ☕️
