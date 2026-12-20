@@ -1,5 +1,11 @@
 # Setting Up Mission Python - macOS Edition
 
+<p align="center">
+  <img src="/assets/images/posts/MissionPython.jpg"
+       alt="Mission Python book cover"
+       width="300">
+</p>
+
 A few years ago, I picked up a copy of [Sean McManus's *Mission Python: Code a Space Adventure Game*](https://www.sean.co.uk/books/mission-python/index.shtm) from [No Starch Press](https://nostarch.com/missionpython).
 
 In my opinion, it's still a great book for getting into game development with Python and Pygame Zero.
