@@ -1,4 +1,4 @@
-# Setting Up Mission Python on macOS
+# Setting Up Mission Python - macOS Edition
 
 A few years ago, I picked up a copy of [Sean McManus's *Mission Python: Code a Space Adventure Game*](https://www.sean.co.uk/books/mission-python/index.shtm) from [No Starch Press](https://nostarch.com/missionpython).
 
