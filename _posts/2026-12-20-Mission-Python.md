@@ -40,7 +40,7 @@ You should see:
 Python 3.13.17
 ```
 
-You can also check which Python is been used by entering:
+You can also check which Python version is been used by entering:
 
 ```bash
 which python3
