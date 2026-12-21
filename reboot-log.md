@@ -4,6 +4,8 @@ title: Reboot Log
 permalink: /reboot-log/
 ---
 
+<a id="top"></a>
+
 {% assign logs = site.rebootlog | sort: "date" | reverse %}
 {% assign months = logs | group_by_exp: "log", "log.date | date: '%Y-%m'" %}
 
@@ -28,5 +30,7 @@ permalink: /reboot-log/
 ---
 
 {% endfor %}
+
+[↑ Back to Top](#top)
 
 {% endfor %}
