@@ -4,12 +4,10 @@ title: Reboot Log
 permalink: /reboot-log/
 ---
 
-<a id="top"></a>
+<h2 id="top">Monthly Archive</h2>
 
 {% assign logs = site.rebootlog | sort: "date" | reverse %}
 {% assign months = logs | group_by_exp: "log", "log.date | date: '%Y-%m'" %}
-
-## Monthly Archive
 
 {% for month in months %}
 - [{{ month.items.first.date | date: "%B %Y" }}](#{{ month.name }})
@@ -31,6 +29,6 @@ permalink: /reboot-log/
 
 {% endfor %}
 
-[↑ Back to Top](#top)
+<p><a href="#top">↑ Back to Top</a></p>
 
 {% endfor %}
