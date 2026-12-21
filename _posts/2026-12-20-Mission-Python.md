@@ -117,3 +117,9 @@ pgzrun escape.py
 If everything has been installed correctly, the game should launch.
 
 You're now ready to begin your adventure with Mission Python!
+
+<br>
+
+<div align="center">
+  This post was written with ❤️ and ☕️
+</div>
