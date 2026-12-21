@@ -27,11 +27,10 @@ Each article focused on a particular mechanic or visual effect, rather than nece
 Some of my favourites include:
 
 - **Defender (Issue 1):** Particle effects.
-- **Moon Patrol (Issue 3):** Parallax scrolling.
-- **Super Mario Bros. (Issue 7):** Jumping physics.
 - **Space Invaders (Issue 9):** Destructible shields.
-- **Ant Attack (Issue 15):** Isometric graphics.
-- **Elite (Issue 67):** Wireframe spaceship graphics.
+- **Spy Hunter (Issue 31):** Top-Down rolling road.
+- **Gauntlet (Issue 39):** Four-Player Co-Op
+- **Legend of Zelda (Issue 61):** Top-Down homage to The Legend of Zelda
 
 What made these articles particularly interesting was the opportunity to experiment with the code and better understand how familiar games worked.
 
