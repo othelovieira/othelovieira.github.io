@@ -4,14 +4,23 @@ title: Reboot Log
 permalink: /reboot-log/
 ---
 
-<h2 id="top">Monthly Archive</h2>
-
 {% assign logs = site.rebootlog | sort: "date" | reverse %}
 {% assign months = logs | group_by_exp: "log", "log.date | date: '%Y-%m'" %}
 
-{% for month in months %}
-- [{{ month.items.first.date | date: "%B %Y" }}](#{{ month.name }})
-{% endfor %}
+<details>
+  <summary><strong>📅 Browse Monthly Archive</strong></summary>
+
+  <ul>
+  {% for month in months %}
+    <li>
+      <a href="#{{ month.name }}">
+        {{ month.items.first.date | date: "%B %Y" }}
+      </a>
+    </li>
+  {% endfor %}
+  </ul>
+
+</details>
 
 ---
 
@@ -28,7 +37,5 @@ permalink: /reboot-log/
 ---
 
 {% endfor %}
-
-<p><a href="#top">↑ Back to Top</a></p>
 
 {% endfor %}
