@@ -4,7 +4,7 @@ title: Tools
 permalink: /tools/
 ---
 
-A collection of retro computing utilities and experiments.
+A collection of retro computing utilities and projects.
 
 [Norton Speed Disk Simulator](/tools/speeddisk/)
 
