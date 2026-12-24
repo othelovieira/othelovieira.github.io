@@ -469,3 +469,9 @@ The *Super Smash Bros. Ultimate* amiibo collection, presented in the original fi
     <p><strong>First game appearance:</strong> <em>Kingdom Hearts</em></p>
   </article>
 </div>
+
+<br>
+
+<div align="center">
+  This post was created with ❤️ for video game characters and a lot of ☕️
+</div>
