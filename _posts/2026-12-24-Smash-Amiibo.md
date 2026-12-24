@@ -94,7 +94,7 @@
 |              ![Kazuya (DLC)](/assets/images/prj_smashamiibo/081_Kazuya_Amb.jpg)              	|           Kazuya (DLC)          	|  Tekken                                                         	|
 |                ![Sora (DLC)](/assets/images/prj_smashamiibo/082_Sora_Amb.jpg)                	|            Sora (DLC)           	|  Kingdom Hearts                                                 	|
 
-<br><br>
+<br>
 
 <div align="center">
 This post was created with ❤️ for characters and a lot of ☕️
