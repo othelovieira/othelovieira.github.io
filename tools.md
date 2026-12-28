@@ -11,3 +11,5 @@ A collection of retro computing utilities and projects.
 [Retro Audio Player Simulator](/tools/retroplayer/)
 
 [Minesweeper Clone](/tools/minesweeper/)
+
+[Windows XP Activation Simulator](/tools/windowsxp/)
